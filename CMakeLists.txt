@@ -18,7 +18,10 @@ find_package(glim REQUIRED)
 find_package(Eigen3 REQUIRED)
 find_package(OpenCV REQUIRED core)
 find_package(GTSAM REQUIRED)
+find_package(gtsam_points REQUIRED)
 find_package(spdlog REQUIRED)
+
+add_definitions(-DGLIM_USE_OPENCV)
 
 ###################################
 ## catkin specific configuration ##
@@ -64,10 +67,12 @@ add_library(glim_ros
 target_include_directories(glim_ros PUBLIC
   include
   ${catkin_INCLUDE_DIRS}
+  ${EIGEN3_INCLUDE_DIRS}
 )
 target_link_libraries(glim_ros
   glim::glim
   ${catkin_LIBRARIES}
+  gtsam_points::gtsam_points
 )
 
 add_library(rviz_viewer SHARED
